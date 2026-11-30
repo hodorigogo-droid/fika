@@ -166,6 +166,12 @@ body.bthumb #scaleWrap{display:none}
 <select id="th-fmt" aria-label="썸네일 파일 형식"><option value="jpg">JPG</option><option value="png">PNG</option></select>
 </div>
 <label class="l" for="in-slice">나눌 높이(px)</label><input type="text" id="in-slice" value="1000" style="width:90px">
+<div class="row" style="margin-top:10px">
+<button class="btn" id="proj-save" type="button">작업 저장(.json)</button>
+<button class="btn" id="proj-load" type="button">작업 불러오기</button>
+<input type="file" id="proj-file" accept=".json,application/json" style="display:none">
+</div>
+<div class="hint">상세페이지와 썸네일 내용을 파일로 저장해 두었다가 나중에 불러올 수 있습니다.</div>
 <div id="status" role="status"></div>
 <div style="font-size:11px;color:#aaa;margin-top:6px">버전 2026-11-30 썸네일 v3</div>
 </aside>
@@ -512,6 +518,21 @@ $('save-split').addEventListener('click',function(){
 render();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){refreshThumb();fit()});
 window.addEventListener('load',function(){refreshThumb();fit()});
+
+$('proj-save').addEventListener('click',function(){
+ var b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');
+ var d=new Date(),n='fika-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+((S.en||'work').replace(/[^\w가-힣]+/g,'_').slice(0,20))+'.json';
+ a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},500);status('작업 파일을 저장했습니다.');
+});
+$('proj-load').addEventListener('click',function(){$('proj-file').click()});
+$('proj-file').addEventListener('change',function(){
+ var f=this.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{var p=JSON.parse(r.result),ok=false;for(var k in p){if(k in DEF){S[k]=p[k];ok=true}}
+  if(!ok)throw 0;localStorage.setItem('fika-state',JSON.stringify(S));location.reload()}
+  catch(e){status('불러오지 못했습니다. 이 툴에서 저장한 .json 파일인지 확인해 주세요.')}};
+ r.readAsText(f);this.value='';
+});
 })();
 </script>
 </body>
