@@ -126,6 +126,21 @@ body.bthumb #scaleWrap{display:none}
 </div>
 <div class="hint">한글은 정확도가 완벽하지 않아요. 선명하고 글자가 큰 캡처일수록 잘 읽습니다.</div>
 
+<h2>AI 자동 작성 (선택)</h2>
+<div id="ai-box">
+<label class="l" for="ai-bean">원두 이름 / 아는 정보</label>
+<textarea id="ai-bean" rows="3" placeholder="예) 콜롬비아 메데인 수프리모 (농장·가공방식 등 아는 내용이 있으면 같이 적으세요)"></textarea>
+<label class="ck"><input type="checkbox" id="ai-autoicon" checked> 아이콘이 없는 컵노트는 AI로 자동 생성</label>
+<div class="row"><button class="btn main" id="ai-draft" type="button">자동 초안 만들기</button><button class="btn" id="ai-icons" type="button">빈 아이콘만 AI로 만들기</button></div>
+<div class="hint" id="ai-msg"></div>
+<div class="hint" id="ai-src"></div>
+<details class="words"><summary>연결 설정 (처음 한 번)</summary>
+<label class="l" for="ai-url">Worker 주소</label><input type="text" id="ai-url" placeholder="https://fika-ai.아이디.workers.dev">
+<label class="l" for="ai-token">비밀번호(APP_TOKEN)</label><input type="password" id="ai-token" autocomplete="off">
+<div class="hint">이 컴퓨터의 브라우저에만 저장됩니다. 초안은 저장 전에 꼭 직접 읽고 고쳐 주세요. 농장 정보는 출처 링크로 확인할 수 있습니다.</div>
+</details>
+</div>
+
 <h2>상품명</h2>
 <label class="l" for="in-en">영문</label><input type="text" id="in-en">
 <label class="l" for="in-ko">한글</label><input type="text" id="in-ko">
@@ -232,10 +247,12 @@ var TW=[
 ];
 OWN.sort(function(a,b){return b[0].length-a[0].length});
 TW.sort(function(a,b){return b[0].length-a[0].length});
+var AIC={};try{AIC=JSON.parse(localStorage.getItem('fika-ai-icons')||'{}')}catch(e){AIC={}}
 function findIcon(t){
  if(!t) return null;
  for(var i=0;i<OWN.length;i++) if(t.indexOf(OWN[i][0])>-1) return {src:'assets/icons/'+OWN[i][1]+'.png',own:true};
  for(var j=0;j<TW.length;j++) if(t.indexOf(TW[j][0])>-1) return {src:'https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/'+TW[j][1]+'.svg',own:false};
+ for(var k2 in AIC) if(t.indexOf(k2)>-1) return {src:AIC[k2],own:true};
  return null;
 }
 
@@ -518,6 +535,73 @@ $('save-split').addEventListener('click',function(){
 render();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){refreshThumb();fit()});
 window.addEventListener('load',function(){refreshThumb();fit()});
+
+/* ---------- AI 자동 작성 / 아이콘 ---------- */
+(function(){
+ var urlEl=$('ai-url'),tokEl=$('ai-token'),msg=$('ai-msg'),src=$('ai-src');
+ try{urlEl.value=localStorage.getItem('fika-ai-url')||'';tokEl.value=localStorage.getItem('fika-ai-token')||''}catch(e){}
+ function say(t){msg.textContent=t}
+ var dt=urlEl.closest('details');if(dt&&!urlEl.value)dt.open=true;
+ function api(path,body){
+  var u=(urlEl.value||'').trim().replace(/\/+$/,'');
+  if(!u){say('먼저 "연결 설정"에 Worker 주소를 넣어 주세요.');return Promise.reject(null)}
+  try{localStorage.setItem('fika-ai-url',u);localStorage.setItem('fika-ai-token',tokEl.value)}catch(e){}
+  return fetch(u+path,{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':tokEl.value},body:JSON.stringify(body)})
+   .then(function(r){return r.json().catch(function(){return {error:'응답을 읽지 못했습니다.'}}).then(function(d){if(!r.ok||d.error)throw new Error(d.error||('오류 '+r.status));return d})},
+         function(){throw new Error('Worker에 연결하지 못했습니다. 주소를 확인해 주세요.')});
+ }
+ function shrink(dataURL){
+  return new Promise(function(res,rej){
+   var im=new Image();im.onload=function(){
+    var m=320,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'));
+   };im.onerror=function(){rej(new Error('아이콘 이미지를 읽지 못했습니다.'))};im.src=dataURL;
+  });
+ }
+ function wordList(){var seen={},a=[];OWN.concat(TW).forEach(function(x){if(!seen[x[0]]){seen[x[0]]=1;a.push(x[0])}});return a}
+ function genIcons(){
+  var need=[];
+  for(var i=0;i<3;i++){var t=(S.cups[i]||'').trim().replace(/^#/,'');if(t&&!custom[i]&&!findIcon(t)&&need.indexOf(t)<0)need.push(t)}
+  if(!need.length){say('만들 아이콘이 없습니다. (모두 이미 있어요)');return Promise.resolve()}
+  var p=Promise.resolve();
+  need.forEach(function(w,n){p=p.then(function(){
+   say('아이콘 만드는 중… ('+(n+1)+'/'+need.length+') '+w);
+   return api('/icon',{word:w}).then(function(d){return shrink(d.png)}).then(function(u){
+    AIC[w]=u;try{localStorage.setItem('fika-ai-icons',JSON.stringify(AIC))}catch(e){}render();
+   });
+  })});
+  return p.then(function(){say('아이콘을 만들었습니다. 마음에 안 들면 해당 칸의 "올리기"로 바꿀 수 있어요.')});
+ }
+ $('ai-icons').addEventListener('click',function(){genIcons().catch(function(e){if(e)say('실패: '+e.message)})});
+ $('ai-draft').addEventListener('click',function(){
+  var txt=$('ai-bean').value.trim();
+  if(!txt){say('원두 이름을 먼저 적어 주세요.');return}
+  var lines=txt.split('\n'),bean=lines[0],notes=lines.slice(1).join('\n');
+  say('검색하고 쓰는 중… (30초~1분 걸릴 수 있어요)');
+  $('ai-draft').disabled=true;
+  api('/draft',{bean:bean,notes:notes,words:wordList()}).then(function(d){
+   ['en','ko','hl','bd'].forEach(function(k){if(d[k])S[k]=d[k]});
+   if(d.cups&&d.cups.length)S.cups=[d.cups[0]||'',d.cups[1]||'',d.cups[2]||''];
+   if(typeof d.roast==='number')S.roast=d.roast;
+   if(d.ar&&d.ar.length===6)S.ar=d.ar;
+   S.th.same=true;
+   try{localStorage.setItem('fika-state',JSON.stringify(S));
+    sessionStorage.setItem('fika-ai-src',JSON.stringify(d.sources||[]));
+    sessionStorage.setItem('fika-ai-after',$('ai-autoicon').checked?'icons':'done')}catch(e){}
+   location.reload();
+  }).catch(function(e){if(e)say('실패: '+e.message)}).then(function(){$('ai-draft').disabled=false});
+ });
+ try{
+  var ss=JSON.parse(sessionStorage.getItem('fika-ai-src')||'null'),af=sessionStorage.getItem('fika-ai-after');
+  if(ss){
+   sessionStorage.removeItem('fika-ai-src');sessionStorage.removeItem('fika-ai-after');
+   say('초안을 채웠습니다. 내용을 꼭 읽고 고쳐 주세요.');
+   if(ss.length){src.innerHTML='참고한 출처: '+ss.map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>'}).join(' · ')}
+   else src.textContent='출처를 찾지 못했습니다. 농장·산지 내용은 직접 확인해 주세요.';
+   if(af==='icons')genIcons().catch(function(e){if(e)say('초안은 채웠지만 아이콘 생성은 실패했습니다: '+e.message)});
+  }
+ }catch(e){}
+})();
 
 $('proj-save').addEventListener('click',function(){
  var b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');
