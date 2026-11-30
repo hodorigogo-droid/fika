@@ -167,6 +167,7 @@ body.bthumb #scaleWrap{display:none}
 </div>
 <label class="l" for="in-slice">나눌 높이(px)</label><input type="text" id="in-slice" value="1000" style="width:90px">
 <div id="status" role="status"></div>
+<div style="font-size:11px;color:#aaa;margin-top:6px">버전 2026-11-30 썸네일 v3</div>
 </aside>
 
 <main class="view">
@@ -470,15 +471,17 @@ function dl(canvas,name,type,q){
 $('save-thumb').addEventListener('click',function(){
  var jpg=$('th-fmt').value==='jpg';
  status('썸네일을 만드는 중…');
+ var base=document.querySelector('#thumb img');
+ if(!base||!base.complete||!base.naturalWidth){status('썸네일 바탕 이미지(assets/thumb-base.png)가 없습니다. GitHub의 assets 폴더에 thumb-base.png를 올렸는지 확인해 주세요.');return}
  var fp=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
  fp.then(function(){refreshThumb();return capture('thumb',1000,1000,'#d6d5d1')})
   .then(function(cv){return dl(cv,jpg?'thumbnail.jpg':'thumbnail.png',jpg?'image/jpeg':'image/png',0.95)})
   .then(function(){status('썸네일을 저장했습니다.')})
-  .catch(function(e){if(e)status('저장에 실패했습니다. 인터넷 주소(https)로 열었는지 확인해 주세요.')});
+  .catch(function(e){if(e){var m=(e&&e.type)?'이미지/폰트 파일을 불러오지 못했습니다':(e&&e.message)||String(e);status('저장에 실패했습니다: '+m+' (https 주소로 열었는지, thumb-base.png가 올라갔는지 확인해 주세요.)')}});
 });
 $('save-all').addEventListener('click',function(){
  status('이미지를 만드는 중…');
- capture().then(function(cv){return dl(cv,'detail.png')}).then(function(){status('저장했습니다.')}).catch(function(e){if(e)status('저장에 실패했습니다. 인터넷 주소(https)로 열었는지 확인해 주세요.')});
+ capture().then(function(cv){return dl(cv,'detail.png')}).then(function(){status('저장했습니다.')}).catch(function(e){if(e){var m=(e&&e.type)?'이미지/폰트 파일을 불러오지 못했습니다':(e&&e.message)||String(e);status('저장 실패: '+m)}});
 });
 $('save-split').addEventListener('click',function(){
  var hgt=Math.max(300,parseInt($('in-slice').value,10)||1000);
@@ -492,7 +495,7 @@ $('save-split').addEventListener('click',function(){
    return dl(part,'detail_'+String(i+1).padStart(2,'0')+'.png');
   })}
   return p.then(function(){status(n+'장 저장했습니다.')});
- }).catch(function(e){if(e)status('저장에 실패했습니다. 인터넷 주소(https)로 열었는지 확인해 주세요.')});
+ }).catch(function(e){if(e){var m=(e&&e.type)?'이미지/폰트 파일을 불러오지 못했습니다':(e&&e.message)||String(e);status('저장 실패: '+m)}});
 });
 
 (function(){
