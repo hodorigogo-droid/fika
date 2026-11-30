@@ -86,6 +86,15 @@ select{font:inherit;font-size:12px;padding:6px 8px;border:1px solid #cfcac3;bord
 .ar .pill{position:absolute;left:166px;top:5px;width:469px;height:65px;border-radius:33px;background:#f7f6eb;box-shadow:0 3px 5px rgba(0,0,0,.16)}
 .ar .bar{position:absolute;left:15px;top:14px;height:36px;border-radius:18px;box-shadow:inset 0 4px 5px rgba(0,0,0,.18)}
 img.ft{display:block;margin:74px auto 65px}
+.menubox{margin-top:74px;padding:88px 30px 24px;box-sizing:border-box;width:723px}
+.menubox .lab{top:27px}
+.mrow{position:relative;display:flex;align-items:center;justify-content:space-between;height:204px;padding:0 6px;box-sizing:border-box;border-top:1px solid #cfcdc2;background:#ebeae8}
+.mrow:first-child{border-top:0}
+.mrow .mt{min-width:0}
+.mrow .me{font:400 18px/1 'Jost','NanumSquare',sans-serif;letter-spacing:3px;color:#8e8c7f}
+.mrow .mk{font-size:50px;line-height:1.15;margin-top:10px;color:#2e2b26;white-space:nowrap}
+.mrow .md{font:400 22px/1.5 'NanumSquare',sans-serif;color:#615e5a;margin-top:8px;white-space:pre-line}
+.mrow .mg{flex:none;margin-left:20px;background:#e5c3bb;color:#4d4a46;font:400 22px/1 'Jost','NanumSquare',sans-serif;letter-spacing:2px;padding:17px 30px;border-radius:40px}
 #status{font-size:12px;color:#8a857e;margin-top:8px;min-height:16px}
 .drop{border:1.5px dashed #cfcac3;border-radius:10px;padding:14px 10px;text-align:center;font-size:12px;color:#8a857e;cursor:pointer;line-height:1.6;outline:none}
 .drop:hover,.drop:focus,.drop.on{border-color:#d98b86;background:#fbeeec}
@@ -171,6 +180,14 @@ body.bthumb #scaleWrap{display:none}
 <h2>맛 그래프</h2>
 <div id="sls"></div>
 
+<h2>하단 메뉴 연결 영역</h2>
+<label class="ck"><input type="checkbox" id="mn-on"> 상세페이지 맨 아래에 메뉴 안내 넣기</label>
+<div id="mn-list"></div>
+<div class="hint">제목을 비워 두면 그 줄은 빠집니다. 상세페이지는 이미지라서 안의 글자는 눌러지지 않아요. 아래 "링크 목록"을 보고 스마트스토어 에디터에서 이미지에 링크를 걸어 주세요.</div>
+<label class="l" for="mn-links">링크 목록</label>
+<textarea id="mn-links" rows="3" readonly></textarea>
+<div class="row"><button class="btn" id="mn-copy" type="button">링크 목록 복사</button><button class="btn" id="mn-save" type="button">메뉴 카드 따로 저장(.png)</button></div>
+
 <h2>저장</h2>
 <div class="row">
 <button class="btn main" id="save-all" type="button">PNG 한 장으로 저장</button>
@@ -206,6 +223,8 @@ body.bthumb #scaleWrap{display:none}
 <div class="bd" id="o-bd"></div>
 
 <div class="box aroma"><div class="lab">AROMA</div><div id="o-aroma"></div></div>
+
+<div class="box menubox" id="o-menubox"><div class="lab">MORE FIKA</div><div id="o-menu"></div></div>
 
 <img class="ft" src="assets/footer.png" alt="">
 </div></div></main>
@@ -264,7 +283,8 @@ var DEF={
  roast:3,
  bd:'달콤함과 부드러움, 초콜렛 세 마디의 단어로 이 커피를 표현할 수 있습니다.\n영원한 봄의 도시에서 자란 커피답게 온화하고도\n잔잔한 맛의 표현이 일품입니다.\n중후한 느낌의 바디감에 액센트를 주는 적은 산미, 코코아의 달콤함과\n향나무의 절묘한 밸런스가 안정을 원하는\n당신의 커피에 감칠맛을 더해주는 향신료 역할을 합니다.',
  ar:[61,36,67,23,83,71],
- th:{same:true,en:'Brazil Cerrado',ko:'브라질 세하도',scale:100}
+ th:{same:true,en:'Brazil Cerrado',ko:'브라질 세하도',scale:100},
+ menu:{on:true,items:[{e:'DRIP BAG',t:'드립백',d:'언제 어디서나 간편하게,\n로스터리의 한 잔',u:''},{e:'COFFEE GOODS',t:'커피용품',d:'커피 시간을 더 따뜻하게\n만들어 줄 도구들',u:''},{e:'',t:'',d:'',u:''}]}
 };
 var S=JSON.parse(JSON.stringify(DEF));
 try{var saved=localStorage.getItem('fika-state'); if(saved){var p=JSON.parse(saved); for(var k in p) if(k in S) S[k]=p[k];}}catch(e){}
@@ -330,6 +350,17 @@ function fitIcon(im){
  if(im.complete&&im.naturalWidth) go(); else im.addEventListener('load',go);
 }
 
+function renderMenu(){
+ var m=S.menu,box=$('o-menubox'),h='',links=[];
+ (m.items||[]).forEach(function(it,i){
+  if(!(it.t||'').trim())return;
+  h+='<div class="mrow" id="o-mc'+i+'"><div class="mt">'+(it.e?'<div class="me">'+esc(it.e)+'</div>':'')+'<div class="mk hand">'+esc(it.t)+'</div>'+(it.d?'<div class="md">'+esc(it.d)+'</div>':'')+'</div><div class="mg">VIEW →</div></div>';
+  links.push(it.t.trim()+' : '+((it.u||'').trim()||'(링크 미입력)'));
+ });
+ $('o-menu').innerHTML=h;
+ box.style.display=(m.on&&h)?'':'none';
+ $('mn-links').value=links.join('\n');
+}
 function render(){
  $('o-en').textContent=S.en; $('o-ko').textContent=S.ko;
  /* 컵노트 */
@@ -364,6 +395,7 @@ function render(){
   $('sv'+k).textContent=S.ar[k];
  }
  $('o-aroma').innerHTML=a;
+ renderMenu();
  refreshThumb();
  try{localStorage.setItem('fika-state',JSON.stringify(S))}catch(e){}
  fit();
@@ -601,6 +633,43 @@ window.addEventListener('load',function(){refreshThumb();fit()});
    if(af==='icons')genIcons().catch(function(e){if(e)say('초안은 채웠지만 아이콘 생성은 실패했습니다: '+e.message)});
   }
  }catch(e){}
+})();
+
+/* ---------- 하단 메뉴 연결 영역 ---------- */
+(function(){
+ var L=$('mn-list');
+ S.menu.items.forEach(function(it,i){
+  var d=document.createElement('div');d.className='cup';d.style.cssText='margin-top:10px;padding-top:8px;border-top:1px dashed #d8d4cc';
+  d.innerHTML='<input type="text" data-k="t" placeholder="제목 (예: 드립백)" aria-label="메뉴 제목 '+(i+1)+'">'+
+   '<input type="text" data-k="e" placeholder="영문 작은 글씨 (예: DRIP BAG)" aria-label="메뉴 영문 '+(i+1)+'" style="margin-top:4px">'+
+   '<textarea data-k="d" rows="2" placeholder="설명 (줄바꿈 가능)" aria-label="메뉴 설명 '+(i+1)+'" style="margin-top:4px"></textarea>'+
+   '<input type="text" data-k="u" placeholder="스토어 카테고리 링크 (https://...)" aria-label="메뉴 링크 '+(i+1)+'" style="margin-top:4px">';
+  L.appendChild(d);
+  Array.prototype.forEach.call(d.querySelectorAll('[data-k]'),function(el){
+   el.value=it[el.getAttribute('data-k')]||'';
+   el.addEventListener('input',function(){it[el.getAttribute('data-k')]=el.value;render()});
+  });
+ });
+ $('mn-on').checked=!!S.menu.on;
+ $('mn-on').addEventListener('change',function(){S.menu.on=this.checked;render()});
+ $('mn-copy').addEventListener('click',function(){
+  var t=$('mn-links').value,ok=function(){status('링크 목록을 복사했습니다.')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){$('mn-links').select();document.execCommand('copy');ok()});
+  else{$('mn-links').select();document.execCommand('copy');ok()}
+ });
+ $('mn-save').addEventListener('click',function(){
+  var ids=[];S.menu.items.forEach(function(it,i){if((it.t||'').trim())ids.push(i)});
+  if(!ids.length){status('저장할 메뉴 카드가 없습니다. 제목을 먼저 입력해 주세요.');return}
+  var wasOff=$('o-menubox').style.display==='none';
+  if(wasOff)$('o-menubox').style.display='';
+  status('메뉴 카드를 만드는 중…');
+  var p=Promise.resolve();
+  ids.forEach(function(i,n){p=p.then(function(){
+   var node=$('o-mc'+i);
+   return capture('o-mc'+i,node.offsetWidth,node.offsetHeight,'#ebeae8').then(function(cv){return dl(cv,'menu_'+String(n+1).padStart(2,'0')+'.png')});
+  })});
+  p.then(function(){status('메뉴 카드 '+ids.length+'장을 저장했습니다.')}).catch(function(e){if(e){var m=(e&&e.type)?'이미지/폰트 파일을 불러오지 못했습니다':(e&&e.message)||String(e);status('저장 실패: '+m)}}).then(function(){if(wasOff)render()});
+ });
 })();
 
 $('proj-save').addEventListener('click',function(){
