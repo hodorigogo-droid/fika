@@ -6,7 +6,7 @@
 <title>FIKA 상세페이지 만들기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jost:wght@400;500&family=Playfair+Display:wght@400;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquareRound@1.0/nanumsquareround.css">
 <style>
@@ -32,6 +32,10 @@ details.dd>summary::-webkit-details-marker{display:none}
 .vtabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;margin:-20px -20px 16px;padding:10px 20px;background:#f4f3f1;border-bottom:1px solid #e3e0dc}
 .vtabs button{font:inherit;font-size:13px;padding:7px 16px;border:1px solid #d9d5cf;background:#fff;border-radius:18px;cursor:pointer;color:#6f6a63}
 .vtabs button.on{background:#b5605a;border-color:#b5605a;color:#fff}
+.vtabs .skins{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:12px;color:#6f6a63}
+.vtabs .skins button{display:inline-flex;align-items:center;gap:6px;padding:6px 12px}
+.vtabs .skins button i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.2);display:inline-block}
+.vtabs .skins button.on{background:#fff;border:2px solid #b5605a;color:#8f3f39;font-weight:700;padding:5px 11px}
 .pbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:12px;color:#6f6a63;border-bottom:1px solid #eee}
 .lnk{font:inherit;font-size:12px;border:0;background:none;color:#8f3f39;cursor:pointer;padding:0;text-decoration:underline}
 details.sec{border-bottom:1px solid #eee}
@@ -86,61 +90,61 @@ textarea{resize:vertical;line-height:1.5}
 #tScale{overflow:hidden;margin:0 auto}
 #thumb{width:1000px;height:1000px;position:relative;overflow:hidden;background:#d6d5d1;transform-origin:0 0}
 #thumb img{position:absolute;left:0;top:0;width:1000px;height:1000px;display:block}
-.tl{position:absolute;left:1.5px;width:1000px;text-align:center;white-space:nowrap;color:#2e2b26;line-height:1.3}
+.tl{position:absolute;left:1.5px;width:1000px;text-align:center;white-space:nowrap;color:var(--ink2,#2e2b26);line-height:1.3}
 .tl span{display:inline-block}
 .tl i{display:inline-block;width:0;height:0}
 #t-en{font-size:100px}
 #t-ko{font-size:128px;letter-spacing:-0.025em}
 select{font:inherit;font-size:12px;padding:6px 8px;border:1px solid #cfcac3;border-radius:8px;background:#fff}
-#stage{width:850px;background:#ebeae8;position:relative;overflow:hidden;transform-origin:0 0;font-family:'NanumSquare',sans-serif}
+#stage{width:850px;background:var(--bg,#ebeae8);position:relative;overflow:hidden;transform-origin:0 0;font-family:var(--sans,'NanumSquare',sans-serif)}
 #stage *{box-sizing:border-box}
-.hand{font-family:'FikaHand','Gaegu','Nanum Pen Script',cursive}
-#stage img.top{display:block;width:850px;height:1700px}
-.ttl{padding-top:14px;text-align:center;color:#1b1b1b}
+.hand{font-family:var(--hand,'FikaHand','Gaegu','Nanum Pen Script',cursive)}
+#stage img.top{display:block;width:850px;height:1700px;filter:var(--topf,none);mix-blend-mode:multiply}
+.ttl{padding-top:14px;text-align:center;color:var(--ink,#1b1b1b)}
 .ttl .en{font-size:44px;line-height:51px;height:51px;white-space:nowrap}
 .ttl .ko{font-size:34px;line-height:38px;height:38px;margin-top:5px;white-space:nowrap}
-.box{position:relative;margin-left:62px;width:723px;border:1px solid #8e8c7f}
-.box .lab{position:absolute;left:0;right:0;text-align:center;font:400 28px/1 'Jost','NanumSquare',sans-serif;letter-spacing:.5px;color:#8e8c7f}
+.box{position:relative;margin-left:62px;width:723px;border:1px solid var(--line,#8e8c7f)}
+.box .lab{position:absolute;left:0;right:0;text-align:center;font:400 28px/1 'Jost','NanumSquare',sans-serif;letter-spacing:.5px;color:var(--line,#8e8c7f)}
 .cupbox{margin-top:43px;height:315px}
 .cupbox .lab{top:20px}
 .cn{position:absolute;top:0;width:220px;height:100%}
 .cn .ic{position:absolute;top:80px;left:0;right:0;height:150px;display:flex;align-items:center;justify-content:center}
 .cn .ic img{display:block;max-width:150px;max-height:150px}
-.cn .tg{position:absolute;top:246px;left:0;right:0;text-align:center;font:700 28px/36px 'NanumSquareRound','NanumSquare',sans-serif;color:#4f4c48;white-space:nowrap}
-.hl{margin:78px 0 0 62px;width:723px;text-align:center;font-size:32px;line-height:71px;color:#4d4a46;white-space:pre-line}
-.hl span{background:#e5c3bb;padding:7px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cn .tg{position:absolute;top:246px;left:0;right:0;text-align:center;font:700 28px/36px var(--tagf,'NanumSquareRound','NanumSquare',sans-serif);color:var(--tag,#4f4c48);white-space:nowrap}
+.hl{margin:78px 0 0 62px;width:723px;text-align:center;font-size:32px;line-height:71px;color:var(--hlt,#4d4a46);white-space:pre-line}
+.hl span{background:var(--band,#e5c3bb);padding:7px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .roastbox{margin-top:61px;height:282px}
 .roastbox .lab{top:20px}
 .roastbox .bean{position:absolute;top:115px;width:69px;height:105px}
 .roastbox .chk{position:absolute;top:63px;width:41px;height:41px}
-.roastbox .rn{position:absolute;top:236px;width:90px;text-align:center;font:400 15px/1 'Jost','NanumSquare',sans-serif;color:#8e8c7f;white-space:nowrap}
-.bd{margin:75px 0 0 25px;width:800px;text-align:center;font:400 24px/46.5px 'NanumSquare',sans-serif;color:#615e5a;white-space:pre-line}
+.roastbox .rn{position:absolute;top:236px;width:90px;text-align:center;font:400 15px/1 'Jost','NanumSquare',sans-serif;color:var(--line,#8e8c7f);white-space:nowrap}
+.bd{margin:75px 0 0 25px;width:800px;text-align:center;font:400 24px/46.5px var(--sans,'NanumSquare',sans-serif);color:var(--body,#615e5a);white-space:pre-line}
 .aroma{margin-top:68px;height:638px}
 .aroma .lab{top:27px}
 .ar{position:absolute;left:0;right:0;height:75px}
-.ar .ring{position:absolute;left:80px;top:0;width:75px;height:75px;border-radius:50%;background:#f7f7eb;box-shadow:0 3px 5px rgba(0,0,0,.16)}
+.ar .ring{position:absolute;left:80px;top:0;width:75px;height:75px;border-radius:50%;background:var(--ring,#f7f7eb);box-shadow:0 3px 5px rgba(0,0,0,.16)}
 .ar .dot{position:absolute;left:9px;top:9px;width:57px;height:57px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;white-space:nowrap;letter-spacing:-1px}
 .ar .dot.s3{font-size:15px;letter-spacing:-1.5px}
-.ar .pill{position:absolute;left:166px;top:5px;width:469px;height:65px;border-radius:33px;background:#f7f6eb;box-shadow:0 3px 5px rgba(0,0,0,.16)}
+.ar .pill{position:absolute;left:166px;top:5px;width:469px;height:65px;border-radius:33px;background:var(--pillbg,#f7f6eb);box-shadow:0 3px 5px rgba(0,0,0,.16)}
 .ar .bar{position:absolute;left:15px;top:14px;height:36px;border-radius:18px;box-shadow:inset 0 4px 5px rgba(0,0,0,.18)}
-img.ft{display:block;margin:74px auto 65px}
-.nbn{width:850px;box-sizing:border-box;padding:56px 62px 60px;background:#efe0db;text-align:center;border-bottom:1px solid #e0cbc5}
-.nbn .nl{font:400 18px/1 'Jost','NanumSquare',sans-serif;letter-spacing:4px;color:#a8847d}
-.nbn .nk{font-size:50px;line-height:1.2;margin-top:14px;color:#3a2f2c;white-space:pre-line}
-.nbn .nd{font:400 25px/1.8 'NanumSquare',sans-serif;color:#5a4d49;margin-top:18px;white-space:pre-line}
+img.ft{display:block;margin:74px auto 65px;filter:var(--topf,none);mix-blend-mode:multiply}
+.nbn{width:850px;box-sizing:border-box;padding:56px 62px 60px;background:var(--nbg,#efe0db);text-align:center;border-bottom:1px solid var(--nbd,#e0cbc5)}
+.nbn .nl{font:400 18px/1 'Jost','NanumSquare',sans-serif;letter-spacing:4px;color:var(--nlab,#a8847d)}
+.nbn .nk{text-wrap:balance;font-size:50px;line-height:1.2;margin-top:14px;color:var(--nink,#3a2f2c);white-space:pre-line}
+.nbn .nd{font:400 25px/1.8 var(--sans,'NanumSquare',sans-serif);color:var(--nds,#5a4d49);margin-top:18px;white-space:pre-line}
 .ngr{width:723px;margin:54px 0 50px 62px;text-align:center}
-.ngr .nk{font-size:44px;line-height:1.3;color:#2e2b26;white-space:pre-line}
-.ngr .nd{font:400 24px/1.9 'NanumSquare',sans-serif;color:#615e5a;margin-top:16px;white-space:pre-line}
-.ntl{width:723px;margin:60px 0 0 62px;text-align:center;font:400 21px/1.8 'NanumSquare',sans-serif;color:#8e8c7f;white-space:pre-line}
+.ngr .nk{text-wrap:balance;font-size:44px;line-height:1.3;color:var(--ink2,#2e2b26);white-space:pre-line}
+.ngr .nd{font:400 24px/1.9 var(--sans,'NanumSquare',sans-serif);color:var(--body,#615e5a);margin-top:16px;white-space:pre-line}
+.ntl{width:723px;margin:60px 0 0 62px;text-align:center;font:400 21px/1.8 var(--sans,'NanumSquare',sans-serif);color:var(--line,#8e8c7f);white-space:pre-line}
 .menubox{margin-top:74px;padding:88px 30px 24px;box-sizing:border-box;width:723px}
 .menubox .lab{top:27px}
-.mrow{position:relative;display:flex;align-items:center;justify-content:space-between;height:204px;padding:0 6px;box-sizing:border-box;border-top:1px solid #cfcdc2;background:#ebeae8}
+.mrow{position:relative;display:flex;align-items:center;justify-content:space-between;height:204px;padding:0 6px;box-sizing:border-box;border-top:1px solid var(--rowl,#cfcdc2);background:var(--bg,#ebeae8)}
 .mrow:first-child{border-top:0}
 .mrow .mt{min-width:0}
-.mrow .me{font:400 18px/1 'Jost','NanumSquare',sans-serif;letter-spacing:3px;color:#8e8c7f}
-.mrow .mk{font-size:50px;line-height:1.15;margin-top:10px;color:#2e2b26;white-space:nowrap}
-.mrow .md{font:400 22px/1.5 'NanumSquare',sans-serif;color:#615e5a;margin-top:8px;white-space:pre-line}
-.mrow .mg{flex:none;margin-left:20px;background:#e5c3bb;color:#4d4a46;font:400 22px/1 'Jost','NanumSquare',sans-serif;letter-spacing:2px;padding:17px 30px;border-radius:40px}
+.mrow .me{font:400 18px/1 'Jost','NanumSquare',sans-serif;letter-spacing:3px;color:var(--line,#8e8c7f)}
+.mrow .mk{font-size:50px;line-height:1.15;margin-top:10px;color:var(--ink2,#2e2b26);white-space:nowrap}
+.mrow .md{font:400 22px/1.5 var(--sans,'NanumSquare',sans-serif);color:var(--body,#615e5a);margin-top:8px;white-space:pre-line}
+.mrow .mg{flex:none;margin-left:20px;background:var(--pill,#e5c3bb);color:var(--pillt,#4d4a46);font:400 22px/1 'Jost','NanumSquare',sans-serif;letter-spacing:2px;padding:17px 30px;border-radius:40px}
 #status{font-size:12px;color:#8a857e;margin-top:8px;min-height:16px}
 details.words{margin-top:8px}
 details.words summary{font-size:12px;color:#7a756e;cursor:pointer}
@@ -161,7 +165,7 @@ body.bthumb #scaleWrap{display:none}
 </head>
 <body>
 <header class="topbar">
-<div class="brand"><b>FIKA</b> <span>상세페이지 만들기</span><em>v4 · 2026-12-01</em></div>
+<div class="brand"><b>FIKA</b> <span>상세페이지 만들기</span><em>v5 · 스킨 4종 · 2026-12-01</em></div>
 <div id="status" role="status"></div>
 <div class="tbtn">
 <details class="dd"><summary class="btn">설정 ▾</summary><div class="ddm" style="width:300px">
@@ -225,12 +229,12 @@ body.bthumb #scaleWrap{display:none}
 </aside>
 
 <main class="view" id="view">
-<div class="vtabs"><button type="button" id="tab-pg" class="on">상세페이지</button><button type="button" id="tab-th">썸네일</button></div>
+<div class="vtabs"><button type="button" id="tab-pg" class="on">상세페이지</button><button type="button" id="tab-th">썸네일</button><span class="skins" id="skins"><span>스킨</span></span></div>
 <div class="thumbwrap"><div class="cap">썸네일 (1000 × 1000)</div><div id="tScale"><div id="thumb"><img src="assets/thumb-base.png" alt=""><div class="tl hand" id="t-en"><span></span><i></i></div><div class="tl hand" id="t-ko"><span></span><i></i></div></div></div></div>
 <div id="scaleWrap"><div id="stage">
 <div id="o-ntop"></div>
 <div id="o-ngr"></div>
-<img class="top" src="assets/top.jpg" alt="">
+<img class="top" src="assets/top-w.jpg" alt="">
 <div class="ttl hand"><div class="en" id="o-en"></div><div class="ko" id="o-ko"></div></div>
 
 <div class="box cupbox"><div class="lab">CUP NOTE</div><div id="o-cups"></div></div>
@@ -246,7 +250,7 @@ body.bthumb #scaleWrap{display:none}
 <div class="box menubox" id="o-menubox"><div class="lab">MORE FIKA</div><div id="o-menu"></div></div>
 
 <div id="o-ntl"></div>
-<img class="ft" src="assets/footer.png" alt="">
+<img class="ft" src="assets/footer-w.png" alt="">
 </div></div></main>
 </div>
 
@@ -303,6 +307,7 @@ var DEF={
  bd:'달콤함과 부드러움, 초콜렛 세 마디의 단어로 이 커피를 표현할 수 있습니다.\n영원한 봄의 도시에서 자란 커피답게 온화하고도\n잔잔한 맛의 표현이 일품입니다.\n중후한 느낌의 바디감에 액센트를 주는 적은 산미, 코코아의 달콤함과\n향나무의 절묘한 밸런스가 안정을 원하는\n당신의 커피에 감칠맛을 더해주는 향신료 역할을 합니다.',
  ar:[61,36,67,23,83,71],
  th:{same:true,en:'Brazil Cerrado',ko:'브라질 세하도',scale:100},
+ skin:'warm',
  notice:[
   {lab:'공지사항 1',on:false,t:'연휴 택배 발송 안내',d:'12월 31일(수) 오후 1시까지 주문 건은 당일 발송됩니다.\n1월 1일(목)~1월 2일(금)은 택배사 휴무로 발송이 없으며\n1월 3일(토)부터 순차 발송됩니다.'},
   {lab:'공지사항 2',on:false,t:'',d:''},
@@ -320,6 +325,37 @@ var AR=[['향미','#7d4b4b'],['신맛','#7e9166'],['단맛','#db8382'],['쓴맛'
 var RN=['MEDIUM','HIGH','CITY','FULL CITY','FRENCH','ITALIAN'];
 var BEANX=[92,190,283,377,472,566];
 var CUPL=[35,255,475];
+
+/* ---------- 스킨 ---------- */
+var BAR=AR.map(function(a){return a[1]});
+var SKINS={
+ warm:{name:'따뜻한',dot:'#e5c3bb',v:{}, bars:['#7d4b4b','#7e9166','#db8382','#7d684b','#986a74','#658791']},
+ simple:{name:'심플',dot:'#3a3a3a',bars:['#2f2f2f','#454545','#5c5c5c','#737373','#858585','#8f8f8f'],v:{
+  '--bg':'#f7f7f5','--ink':'#1f1f1f','--ink2':'#1f1f1f','--body':'#555552','--line':'#a9a9a4','--tag':'#333','--band':'#e8e8e3','--hlt':'#2b2b2b',
+  '--nbg':'#ecece8','--nbd':'#dcdcd6','--nlab':'#85857f','--nink':'#1f1f1f','--nds':'#555552','--pill':'#2b2b2b','--pillt':'#fff','--rowl':'#dcdcd6','--ring':'#fff','--pillbg':'#fff',
+  '--hand':"'NanumSquareRound','NanumSquare',sans-serif",'--topf':'grayscale(1) contrast(1.05)'}},
+ smart:{name:'스마트',dot:'#1f4a63',bars:['#1f4a63','#2e8b8a','#4fae9c','#6b7f8f','#3c6e9e','#6f9cc0'],v:{
+  '--bg':'#eef2f4','--ink':'#14212b','--ink2':'#14212b','--body':'#43525d','--line':'#7d909c','--tag':'#1d3342','--band':'#cfe3ec','--hlt':'#1d3342',
+  '--nbg':'#dce8ee','--nbd':'#c4d5de','--nlab':'#52778a','--nink':'#14212b','--nds':'#3b4c58','--pill':'#1f4a63','--pillt':'#fff','--rowl':'#c9d6dd','--ring':'#fff','--pillbg':'#fafdfe',
+  '--hand':"'NanumSquareRound','NanumSquare',sans-serif",'--topf':'hue-rotate(185deg) saturate(.8)'}},
+ fancy:{name:'화려함',dot:'#a8812f',bars:['#7a1f3d','#3f6b4f','#c1495a','#a8812f','#6b2a58','#2d5a73'],v:{
+  '--bg':'#f3ebdd','--ink':'#3b1424','--ink2':'#3b1424','--body':'#5a3a40','--line':'#a8812f','--tag':'#4a1d2c','--tagf':"'Noto Serif KR','Playfair Display',serif",'--band':'#ecd9a8','--hlt':'#4a1d2c',
+  '--nbg':'#5b1a2e','--nbd':'#a8812f','--nlab':'#e6c677','--nink':'#fff4d6','--nds':'#f1e0c0','--pill':'#5b1a2e','--pillt':'#f6e3a8','--rowl':'#cdb27a','--ring':'#fbf3df','--pillbg':'#fbf3df',
+  '--hand':"'Playfair Display','Noto Serif KR',serif",'--sans':"'Noto Serif KR','NanumSquare',serif",'--topf':'hue-rotate(-14deg) saturate(1.45) contrast(1.04)'}}
+};
+var SKIN_KEYS=['warm','simple','smart','fancy'];
+function applySkin(k){
+ if(!SKINS[k])k='warm';
+ S.skin=k;
+ var root=document.documentElement,all={};
+ SKIN_KEYS.forEach(function(x){for(var n in SKINS[x].v)all[n]=1});
+ for(var n in all)root.style.removeProperty(n);
+ var v=SKINS[k].v;for(var n2 in v)root.style.setProperty(n2,v[n2]);
+ BAR=SKINS[k].bars.slice();
+ /* 썸네일 글자 색: 스킨의 진한 글자색 */
+ Array.prototype.forEach.call(document.querySelectorAll('#skins button'),function(b){b.classList.toggle('on',b.getAttribute('data-skin')===k)});
+}
+
 
 /* ---------- 입력칸 만들기 ---------- */
 var cupsEl=$('cups');
@@ -435,8 +471,8 @@ function render(){
  var a='';
  for(var k=0;k<6;k++){
   var top=118+k*88.6-37;
-  a+='<div class="ar" style="top:'+top.toFixed(1)+'px"><div class="pill"><div class="bar" style="width:'+Math.round(S.ar[k]/100*439)+'px;background:'+AR[k][1]+'"></div></div>'+
-     '<div class="ring"><div class="dot hand'+(AR[k][0].length>2?' s3':'')+'" style="background:'+AR[k][1]+'">'+AR[k][0]+'</div></div></div>';
+  a+='<div class="ar" style="top:'+top.toFixed(1)+'px"><div class="pill"><div class="bar" style="width:'+Math.round(S.ar[k]/100*439)+'px;background:'+BAR[k]+'"></div></div>'+
+     '<div class="ring"><div class="dot hand'+(AR[k][0].length>2?' s3':'')+'" style="background:'+BAR[k]+'">'+AR[k][0]+'</div></div></div>';
   $('sv'+k).textContent=S.ar[k];
  }
  $('o-aroma').innerHTML=a;
@@ -494,7 +530,7 @@ function capture(id,w,h,bg){
  id=id||'stage';
  if(typeof htmlToImage==='undefined'){status('저장 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');return Promise.reject()}
  var node=$(id);
- var opt={pixelRatio:1,width:w||850,height:h||node.offsetHeight,backgroundColor:bg||'#ebeae8',style:{transform:'none',transformOrigin:'top left'}};
+ var opt={pixelRatio:1,width:w||850,height:h||node.offsetHeight,backgroundColor:bg||getComputedStyle(node).backgroundColor,style:{transform:'none',transformOrigin:'top left'}};
  var fp=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
  /* 첫 번째는 이미지·폰트를 불러오게 하는 준비용, 두 번째가 실제 결과입니다. */
  return fp.then(function(){return htmlToImage.toCanvas(node,opt)}).then(function(){return htmlToImage.toCanvas(node,opt)});
@@ -650,7 +686,7 @@ window.addEventListener('load',function(){refreshThumb();fit()});
   var p=Promise.resolve();
   ids.forEach(function(i,n){p=p.then(function(){
    var node=$('o-mc'+i);
-   return capture('o-mc'+i,node.offsetWidth,node.offsetHeight,'#ebeae8').then(function(cv){return dl(cv,'menu_'+String(n+1).padStart(2,'0')+'.png')});
+   return capture('o-mc'+i,node.offsetWidth,node.offsetHeight).then(function(cv){return dl(cv,'menu_'+String(n+1).padStart(2,'0')+'.png')});
   })});
   p.then(function(){status('메뉴 카드 '+ids.length+'장을 저장했습니다.')}).catch(function(e){if(e){var m=(e&&e.type)?'이미지/폰트 파일을 불러오지 못했습니다':(e&&e.message)||String(e);status('저장 실패: '+m)}}).then(function(){if(wasOff)render()});
  });
@@ -701,6 +737,18 @@ window.addEventListener('load',function(){refreshThumb();fit()});
  ['save-all','save-split','save-thumb'].forEach(function(id){$(id).addEventListener('click',function(){var d=$(id).closest('details.dd');if(d)d.open=false})});
  window.addEventListener('load',fit);
  fit();
+})();
+
+/* ---------- 스킨 선택 ---------- */
+(function(){
+ var box=$('skins');
+ SKIN_KEYS.forEach(function(k){
+  var b=document.createElement('button');b.type='button';b.setAttribute('data-skin',k);
+  b.innerHTML='<i style="background:'+SKINS[k].dot+'"></i>'+SKINS[k].name;
+  b.addEventListener('click',function(){applySkin(k);render();document.fonts&&document.fonts.ready&&document.fonts.ready.then(function(){refreshThumb();fit()})});
+  box.appendChild(b);
+ });
+ applySkin(S.skin||'warm');render();
 })();
 
 $('proj-save').addEventListener('click',function(){
