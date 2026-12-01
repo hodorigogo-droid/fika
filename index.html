@@ -14,8 +14,44 @@
 @font-face{font-family:'FikaHand';src:url('assets/fonts/NanumDdarEGeEomMaGa.ttf') format('truetype');font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;font-family:'NanumSquare',system-ui,sans-serif;background:#f4f3f1;color:#2b2926}
-.app{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;padding:20px;max-width:1300px;margin:0 auto}
-.panel{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:#fff;border:1px solid #e3e0dc;border-radius:12px;padding:18px}
+.topbar{position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;gap:14px;padding:0 20px;background:#fff;border-bottom:1px solid #e3e0dc}
+.topbar .brand{font-size:15px;white-space:nowrap}
+.topbar .brand b{letter-spacing:1px;color:#b5605a}
+.topbar .brand span{margin-left:4px}
+.topbar .brand em{font-style:normal;font-size:11px;color:#8a857e;margin-left:10px}
+.topbar #status{flex:1;min-width:0;margin:0;text-align:right;font-size:12px;color:#6f6a63;line-height:1.3;max-height:2.6em;overflow:hidden}
+.tbtn{display:flex;gap:8px;align-items:center;flex:none}
+.tbtn .btn{height:36px;padding:0 14px;display:inline-flex;align-items:center;font-size:13px}
+details.dd{position:relative}
+details.dd>summary{list-style:none;cursor:pointer}
+details.dd>summary::-webkit-details-marker{display:none}
+.ddm{position:absolute;right:0;top:42px;z-index:40;background:#fff;border:1px solid #e3e0dc;border-radius:10px;padding:14px;box-shadow:0 8px 24px rgba(60,50,40,.14)}
+.ddm .wide{width:100%;justify-content:center}
+.ddt{font-size:12px;font-weight:700;color:#5a554f;margin-bottom:4px}
+.app{display:grid;grid-template-columns:420px minmax(0,1fr);gap:0;padding:0;max-width:none;margin:0;height:calc(100vh - 56px)}
+.vtabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;margin:-20px -20px 16px;padding:10px 20px;background:#f4f3f1;border-bottom:1px solid #e3e0dc}
+.vtabs button{font:inherit;font-size:13px;padding:7px 16px;border:1px solid #d9d5cf;background:#fff;border-radius:18px;cursor:pointer;color:#6f6a63}
+.vtabs button.on{background:#b5605a;border-color:#b5605a;color:#fff}
+.pbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:12px;color:#6f6a63;border-bottom:1px solid #eee}
+.lnk{font:inherit;font-size:12px;border:0;background:none;color:#8f3f39;cursor:pointer;padding:0;text-decoration:underline}
+details.sec{border-bottom:1px solid #eee}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 16px;font-size:14px;font-weight:700;color:#3b3631}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid #7a756e;border-bottom:2px solid #7a756e;transform:rotate(45deg);margin-top:-4px;flex:none}
+details.sec[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+details.sec[open]>summary{background:#f9f5f1}
+details.sec>summary:focus-visible,details.sub>summary:focus-visible{outline:2px solid #b5605a;outline-offset:-2px}
+.sb{padding:4px 16px 18px}
+.bdg{font-size:11px;font-weight:400;padding:2px 8px;border-radius:10px;background:#e8efe2;color:#3f5434}
+.bdg:empty{display:none}
+.bdg.off{background:#ece8e1;color:#5c564e}
+details.sub{border:1px solid #e6e1d9;border-radius:10px;margin-top:10px;background:#fff}
+details.sub>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;font-size:13px;font-weight:700}
+details.sub>summary::-webkit-details-marker{display:none}
+details.sub>summary::after{content:'';margin-left:auto;width:7px;height:7px;border-right:2px solid #7a756e;border-bottom:2px solid #7a756e;transform:rotate(45deg);margin-top:-3px}
+details.sub[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+details.sub .sbi{padding:0 12px 12px}
+.panel{height:100%;overflow:auto;background:#fff;border-right:1px solid #e3e0dc;padding:0}
 .panel h1{font-size:17px;margin:0 0 4px}
 .panel .sub{font-size:12px;color:#8a857e;margin:0 0 14px}
 .panel h2{font-size:13px;margin:18px 0 6px;color:#5a554f;border-top:1px solid #eee;padding-top:14px}
@@ -41,11 +77,13 @@ textarea{resize:vertical;line-height:1.5}
 .sl input[type=range]{width:100%}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .hint{font-size:11px;color:#9a958e;margin-top:6px;line-height:1.5}
-.view{min-width:0}
-#scaleWrap{width:100%;overflow:hidden}
+.view{min-width:0;height:100%;overflow:auto;padding:20px;position:relative}
+#scaleWrap{width:100%;overflow:hidden;margin:0 auto}
 .thumbwrap{margin:0 0 18px}
+.view.tab-th #scaleWrap{position:absolute;left:-20000px;top:0;width:850px}
+.view:not(.tab-th) .thumbwrap{position:absolute;left:-20000px;top:0;width:1000px}
 .thumbwrap .cap{font-size:12px;color:#8a857e;margin:0 0 6px}
-#tScale{overflow:hidden}
+#tScale{overflow:hidden;margin:0 auto}
 #thumb{width:1000px;height:1000px;position:relative;overflow:hidden;background:#d6d5d1;transform-origin:0 0}
 #thumb img{position:absolute;left:0;top:0;width:1000px;height:1000px;display:block}
 .tl{position:absolute;left:1.5px;width:1000px;text-align:center;white-space:nowrap;color:#2e2b26;line-height:1.3}
@@ -90,7 +128,7 @@ img.ft{display:block;margin:74px auto 65px}
 .nbn .nl{font:400 18px/1 'Jost','NanumSquare',sans-serif;letter-spacing:4px;color:#a8847d}
 .nbn .nk{font-size:50px;line-height:1.2;margin-top:14px;color:#3a2f2c;white-space:pre-line}
 .nbn .nd{font:400 25px/1.8 'NanumSquare',sans-serif;color:#5a4d49;margin-top:18px;white-space:pre-line}
-.ngr{width:723px;margin:74px 0 0 62px;text-align:center}
+.ngr{width:723px;margin:54px 0 50px 62px;text-align:center}
 .ngr .nk{font-size:44px;line-height:1.3;color:#2e2b26;white-space:pre-line}
 .ngr .nd{font:400 24px/1.9 'NanumSquare',sans-serif;color:#615e5a;margin-top:16px;white-space:pre-line}
 .ntl{width:723px;margin:60px 0 0 62px;text-align:center;font:400 21px/1.8 'NanumSquare',sans-serif;color:#8e8c7f;white-space:pre-line}
@@ -110,102 +148,88 @@ details.words summary{font-size:12px;color:#7a756e;cursor:pointer}
 #words .ch{font:inherit;font-size:11px;padding:1px 8px;margin:2px;border:1px solid #e3e0dc;border-radius:12px;background:#f7f6f3;color:#6a655e;cursor:pointer}
 #words .ch.own{background:#fbeeec;border-color:#e9c9c5;color:#a85a55}
 .ck{display:flex;gap:6px;align-items:center;font-size:12px;color:#7a756e;margin-top:6px}
-body.bare .panel{display:none}
-body.bare .app{display:block;padding:0;max-width:none}
+body.bare .panel,body.bare .topbar,body.bare .vtabs{display:none}
+body.bare .view{height:auto;overflow:visible;padding:0}
+body.bare .view.tab-th #scaleWrap,body.bare .view:not(.tab-th) .thumbwrap{position:static;width:auto}
+body.bare .app{display:block;padding:0;max-width:none;height:auto}
 body.bare .thumbwrap{display:none}
 body.bthumb .thumbwrap{display:block;margin:0}
 body.bthumb .thumbwrap .cap{display:none}
 body.bthumb #scaleWrap{display:none}
-@media (max-width:900px){.app{grid-template-columns:1fr}.panel{position:static;max-height:none}}
+@media (max-width:900px){.app{grid-template-columns:1fr;height:auto}.panel{height:auto;border-right:0}.view{height:auto;overflow:visible}.topbar{height:auto;flex-wrap:wrap;padding:8px 12px}.topbar #status{order:5;flex-basis:100%;text-align:left}}
 </style>
 </head>
 <body>
+<header class="topbar">
+<div class="brand"><b>FIKA</b> <span>상세페이지 만들기</span><em>v4 · 2026-12-01</em></div>
+<div id="status" role="status"></div>
+<div class="tbtn">
+<details class="dd"><summary class="btn">설정 ▾</summary><div class="ddm" style="width:300px">
+<div class="ddt">AI 연결 (처음 한 번)</div>
+<label class="l" for="ai-url">Worker 주소</label><input type="text" id="ai-url" placeholder="https://fika-ai.아이디.workers.dev">
+<label class="l" for="ai-token">비밀번호(APP_TOKEN)</label><input type="password" id="ai-token" autocomplete="off">
+<div class="hint">이 컴퓨터의 브라우저에만 저장됩니다.</div>
+</div></details>
+<button class="btn" id="proj-load" type="button">불러오기</button>
+<button class="btn" id="proj-save" type="button">작업 저장</button>
+<input type="file" id="proj-file" accept=".json,application/json" style="display:none">
+<details class="dd"><summary class="btn main">내보내기 ▾</summary><div class="ddm" style="width:280px">
+<button class="btn main wide" id="save-all" type="button">PNG 한 장으로 저장</button>
+<div class="row"><button class="btn wide" id="save-split" type="button">나눠서 저장</button></div>
+<div class="row" style="align-items:center;margin-top:6px"><label for="in-slice" style="font-size:12px;color:#7a756e">나눌 높이(px)</label><input type="text" id="in-slice" value="1000" style="width:80px"></div>
+<div class="ddt" style="margin-top:12px">썸네일 (1000×1000)</div>
+<div class="row" style="margin-top:4px"><button class="btn main" id="save-thumb" type="button" style="background:#7d8f6e;border-color:#7d8f6e;flex:1">썸네일 저장</button><select id="th-fmt" aria-label="썸네일 파일 형식"><option value="jpg">JPG</option><option value="png">PNG</option></select></div>
+<div class="hint">메뉴 카드 이미지는 "하단 메뉴 연결" 항목에서 저장합니다.</div>
+</div></details>
+</div>
+</header>
 <div class="app">
 <aside class="panel">
-<h1>FIKA 상세페이지 만들기</h1>
-<p class="sub">입력하면 오른쪽 미리보기가 바로 바뀝니다.</p>
-
-<h2>AI 자동 작성 (선택)</h2>
-<div id="ai-box">
+<div class="pbar"><span>항목</span><span><button type="button" class="lnk" id="open-all">모두 펴기</button> · <button type="button" class="lnk" id="close-all">모두 접기</button></span></div>
+<details class="sec" data-k="ai" open><summary><span class="st">AI 자동 작성</span></summary><div class="sb"><div id="ai-box">
 <label class="l" for="ai-bean">원두 이름 / 아는 정보</label>
 <textarea id="ai-bean" rows="3" placeholder="예) 콜롬비아 메데인 수프리모 (농장·가공방식 등 아는 내용이 있으면 같이 적으세요)"></textarea>
 <label class="ck"><input type="checkbox" id="ai-autoicon" checked> 아이콘이 없는 컵노트는 AI로 자동 생성</label>
 <div class="row"><button class="btn main" id="ai-draft" type="button">자동 초안 만들기</button><button class="btn" id="ai-icons" type="button">빈 아이콘만 AI로 만들기</button></div>
 <div class="hint" id="ai-msg"></div>
 <div class="hint" id="ai-src"></div>
-<details class="words"><summary>연결 설정 (처음 한 번)</summary>
-<label class="l" for="ai-url">Worker 주소</label><input type="text" id="ai-url" placeholder="https://fika-ai.아이디.workers.dev">
-<label class="l" for="ai-token">비밀번호(APP_TOKEN)</label><input type="password" id="ai-token" autocomplete="off">
-<div class="hint">이 컴퓨터의 브라우저에만 저장됩니다. 초안은 저장 전에 꼭 직접 읽고 고쳐 주세요. 농장 정보는 출처 링크로 확인할 수 있습니다.</div>
-</details>
-</div>
 
-<h2>상품명</h2>
-<label class="l" for="in-en">영문</label><input type="text" id="in-en">
+</div></div></details>
+<details class="sec" data-k="name" open><summary><span class="st">상품명</span></summary><div class="sb"><label class="l" for="in-en">영문</label><input type="text" id="in-en">
 <label class="l" for="in-ko">한글</label><input type="text" id="in-ko">
-<label class="ck" style="margin-top:10px"><input type="checkbox" id="th-same"> 썸네일에도 위 상품명을 그대로 쓰기</label>
+</div></details>
+<details class="sec" data-k="cup"><summary><span class="st">컵노트 3가지</span> <span class="bdg" id="bd-cup"></span></summary><div class="sb"><div class="cups" id="cups"></div>
+<div class="hint">단어를 쓰면 아이콘이 자동으로 들어갑니다. 없는 단어는 &quot;올리기&quot;로 직접 넣을 수 있어요.</div>
+<details class="words"><summary>지원 단어 보기 (눌러서 넣기)</summary><div id="words"></div></details></div></details>
+<details class="sec" data-k="hl"><summary><span class="st">강조 문단 (줄마다 핑크 띠)</span></summary><div class="sb"><textarea id="in-hl" rows="5"></textarea>
+<div class="hint">입력한 줄바꿈 그대로 나옵니다.</div></div></details>
+<details class="sec" data-k="roast"><summary><span class="st">로스팅 포인트</span></summary><div class="sb"><div class="roast" id="roast"></div></div></details>
+<details class="sec" data-k="body"><summary><span class="st">본문</span></summary><div class="sb"><textarea id="in-bd" rows="6"></textarea></div></details>
+<details class="sec" data-k="graph"><summary><span class="st">맛 그래프</span></summary><div class="sb"><div id="sls"></div></div></details>
+<details class="sec" data-k="notice"><summary><span class="st">공지사항 · 인사말 · 꼬리말</span> <span class="bdg" id="bd-notice"></span></summary><div class="sb"><div class="hint">체크한 항목만 들어갑니다. 공지사항 1·2와 인사말은 상세페이지 맨 위(이 순서대로), 꼬리말은 맨 끝(로고 위)에 나옵니다.</div>
+<div id="nt-list"></div></div></details>
+<details class="sec" data-k="menu"><summary><span class="st">하단 메뉴 연결</span> <span class="bdg" id="bd-menu"></span></summary><div class="sb"><label class="ck"><input type="checkbox" id="mn-on"> 상세페이지 맨 아래에 메뉴 안내 넣기</label>
+<div id="mn-list"></div>
+<div class="hint">제목을 비워 두면 그 줄은 빠집니다. 상세페이지는 이미지라서 안의 글자는 눌러지지 않아요. 아래 "링크 목록"을 보고 스마트스토어 에디터에서 이미지에 링크를 걸어 주세요.</div>
+<label class="l" for="mn-links">링크 목록</label>
+<textarea id="mn-links" rows="3" readonly></textarea>
+<div class="row"><button class="btn" id="mn-copy" type="button">링크 목록 복사</button><button class="btn" id="mn-save" type="button">메뉴 카드 따로 저장(.png)</button></div></div></details>
+<details class="sec" data-k="thumb"><summary><span class="st">썸네일 글자</span></summary><div class="sb"><label class="ck" style="margin-top:10px"><input type="checkbox" id="th-same"> 썸네일에도 위 상품명을 그대로 쓰기</label>
 <div id="th-own" style="display:none">
 <label class="l" for="th-en">썸네일 영문</label><input type="text" id="th-en">
 <label class="l" for="th-ko">썸네일 한글</label><input type="text" id="th-ko">
 </div>
 <label class="l" for="th-scale" style="margin-top:10px">썸네일 글자 크기 보정 <b id="th-scale-v" style="font-weight:500">100</b>%</label>
 <input type="range" id="th-scale" min="60" max="140" step="1" value="100" style="width:100%">
-<div class="hint">원본 손글씨 폰트를 넣으면 100%가 PSD와 같습니다. 대체 폰트가 나올 때만 조절하세요.</div>
-
-<h2>컵노트 3가지</h2>
-<div class="cups" id="cups"></div>
-<div class="hint">단어를 쓰면 아이콘이 자동으로 들어갑니다. 없는 단어는 &quot;올리기&quot;로 직접 넣을 수 있어요.</div>
-<details class="words"><summary>지원 단어 보기 (눌러서 넣기)</summary><div id="words"></div></details>
-
-<h2>강조 문단 (줄마다 핑크 띠)</h2>
-<textarea id="in-hl" rows="5"></textarea>
-<div class="hint">입력한 줄바꿈 그대로 나옵니다.</div>
-
-<h2>로스팅 포인트</h2>
-<div class="roast" id="roast"></div>
-
-<h2>본문</h2>
-<textarea id="in-bd" rows="6"></textarea>
-
-<h2>맛 그래프</h2>
-<div id="sls"></div>
-
-<h2>공지사항 · 인사말 · 꼬리말</h2>
-<div class="hint">체크한 항목만 들어갑니다. 공지사항 1·2는 상세페이지 맨 위, 인사말은 맨 아래 메뉴 영역 위, 꼬리말은 맨 끝(로고 위)에 나옵니다.</div>
-<div id="nt-list"></div>
-
-<h2>하단 메뉴 연결 영역</h2>
-<label class="ck"><input type="checkbox" id="mn-on"> 상세페이지 맨 아래에 메뉴 안내 넣기</label>
-<div id="mn-list"></div>
-<div class="hint">제목을 비워 두면 그 줄은 빠집니다. 상세페이지는 이미지라서 안의 글자는 눌러지지 않아요. 아래 "링크 목록"을 보고 스마트스토어 에디터에서 이미지에 링크를 걸어 주세요.</div>
-<label class="l" for="mn-links">링크 목록</label>
-<textarea id="mn-links" rows="3" readonly></textarea>
-<div class="row"><button class="btn" id="mn-copy" type="button">링크 목록 복사</button><button class="btn" id="mn-save" type="button">메뉴 카드 따로 저장(.png)</button></div>
-
-<h2>저장</h2>
-<div class="row">
-<button class="btn main" id="save-all" type="button">PNG 한 장으로 저장</button>
-<button class="btn" id="save-split" type="button">나눠서 저장</button>
-</div>
-<div class="row" style="margin-top:10px">
-<button class="btn main" id="save-thumb" type="button" style="background:#7d8f6e;border-color:#7d8f6e">썸네일 저장</button>
-<select id="th-fmt" aria-label="썸네일 파일 형식"><option value="jpg">JPG</option><option value="png">PNG</option></select>
-</div>
-<label class="l" for="in-slice">나눌 높이(px)</label><input type="text" id="in-slice" value="1000" style="width:90px">
-<div class="row" style="margin-top:10px">
-<button class="btn" id="proj-save" type="button">작업 저장(.json)</button>
-<button class="btn" id="proj-load" type="button">작업 불러오기</button>
-<input type="file" id="proj-file" accept=".json,application/json" style="display:none">
-</div>
-<div class="hint">상세페이지와 썸네일 내용을 파일로 저장해 두었다가 나중에 불러올 수 있습니다.</div>
-<div id="status" role="status"></div>
-<div style="font-size:11px;color:#aaa;margin-top:6px">버전 2026-11-30 썸네일 v3</div>
+<div class="hint">원본 손글씨 폰트를 넣으면 100%가 PSD와 같습니다. 대체 폰트가 나올 때만 조절하세요.</div></div></details>
 </aside>
 
-<main class="view">
+<main class="view" id="view">
+<div class="vtabs"><button type="button" id="tab-pg" class="on">상세페이지</button><button type="button" id="tab-th">썸네일</button></div>
 <div class="thumbwrap"><div class="cap">썸네일 (1000 × 1000)</div><div id="tScale"><div id="thumb"><img src="assets/thumb-base.png" alt=""><div class="tl hand" id="t-en"><span></span><i></i></div><div class="tl hand" id="t-ko"><span></span><i></i></div></div></div></div>
 <div id="scaleWrap"><div id="stage">
 <div id="o-ntop"></div>
+<div id="o-ngr"></div>
 <img class="top" src="assets/top.jpg" alt="">
 <div class="ttl hand"><div class="en" id="o-en"></div><div class="ko" id="o-ko"></div></div>
 
@@ -219,7 +243,6 @@ body.bthumb #scaleWrap{display:none}
 
 <div class="box aroma"><div class="lab">AROMA</div><div id="o-aroma"></div></div>
 
-<div id="o-ngr"></div>
 <div class="box menubox" id="o-menubox"><div class="lab">MORE FIKA</div><div id="o-menu"></div></div>
 
 <div id="o-ntl"></div>
@@ -352,6 +375,16 @@ function fitIcon(im){
  if(im.complete&&im.naturalWidth) go(); else im.addEventListener('load',go);
 }
 
+function setBdg(id,txt,off){var e=$(id);if(!e)return;e.textContent=txt;e.className='bdg'+(off?' off':'')}
+function updateBadges(){
+ var N=S.notice||[],on=0;
+ N.forEach(function(n,i){var a=!!n.on;if(a)on++;setBdg('nb'+i,a?'켜짐':'꺼짐',!a)});
+ setBdg('bd-notice',on?on+'개 켜짐':'모두 꺼짐',!on);
+ var c=0;(S.cups||[]).forEach(function(x){if((x||'').trim())c++});
+ setBdg('bd-cup',c+' / 3',c<3);
+ var m=S.menu||{},lk=0,tt=0;(m.items||[]).forEach(function(it){if((it.t||'').trim()){tt++;if((it.u||'').trim())lk++}});
+ setBdg('bd-menu',!m.on?'꺼짐':(tt?lk+' / '+tt+' 링크':'비어 있음'),!m.on||lk<tt);
+}
 function renderNotice(){
  var N=S.notice||[];
  function ok(i){return N[i]&&N[i].on&&((N[i].t||'').trim()||(N[i].d||'').trim())}
@@ -409,6 +442,7 @@ function render(){
  $('o-aroma').innerHTML=a;
  renderNotice();
  renderMenu();
+ updateBadges();
  refreshThumb();
  try{localStorage.setItem('fika-state',JSON.stringify(S))}catch(e){}
  fit();
@@ -441,14 +475,16 @@ var bare=location.hash==='#bare'||bthumb;
 if(bare)document.body.classList.add('bare');
 if(bthumb)document.body.classList.add('bthumb');
 function fit(){
- var st=$('stage'),w=$('scaleWrap');
- var s=bare?1:Math.min(1,w.clientWidth/850);
+ var st=$('stage'),w=$('scaleWrap'),vw=Math.max(300,$('view').clientWidth-40);
+ var s=bare?1:Math.min(1,vw/850);
  st.style.transform='scale('+s+')';
  w.style.height=Math.round(st.offsetHeight*s)+'px';
+ if(!bare)w.style.width=Math.round(850*s)+'px';
  var tw=$('tScale'),tb=$('thumb');
- var s2=bare?1:Math.min(1,tw.clientWidth/1000,0.42);
+ var s2=bare?1:Math.min(1,vw/1000,Math.max(0.4,($('view').clientHeight-120)/1000));
  tb.style.transform='scale('+s2+')';
  tw.style.height=Math.round(1000*s2)+'px';
+ if(!bare)tw.style.width=Math.round(1000*s2)+'px';
 }
 window.addEventListener('resize',fit);
 
@@ -520,11 +556,11 @@ window.addEventListener('load',function(){refreshThumb();fit()});
 (function(){
  var urlEl=$('ai-url'),tokEl=$('ai-token'),msg=$('ai-msg'),src=$('ai-src');
  try{urlEl.value=localStorage.getItem('fika-ai-url')||'';tokEl.value=localStorage.getItem('fika-ai-token')||''}catch(e){}
- function say(t){msg.textContent=t}
- var dt=urlEl.closest('details');if(dt&&!urlEl.value)dt.open=true;
+ function say(t){msg.textContent=t;var g=$('status');if(g)g.textContent=t}
+ var dt=urlEl.closest('details');if(dt&&!urlEl.value&&false)dt.open=true;
  function api(path,body){
   var u=(urlEl.value||'').trim().replace(/\/+$/,'');
-  if(!u){say('먼저 "연결 설정"에 Worker 주소를 넣어 주세요.');return Promise.reject(null)}
+  if(!u){say('먼저 위쪽 "설정"에서 Worker 주소를 넣어 주세요.');return Promise.reject(null)}
   try{localStorage.setItem('fika-ai-url',u);localStorage.setItem('fika-ai-token',tokEl.value)}catch(e){}
   return fetch(u+path,{method:'POST',headers:{'Content-Type':'application/json','X-App-Token':tokEl.value},body:JSON.stringify(body)})
    .then(function(r){return r.json().catch(function(){return {error:'응답을 읽지 못했습니다.'}}).then(function(d){if(!r.ok||d.error)throw new Error(d.error||('오류 '+r.status));return d})},
@@ -624,17 +660,47 @@ window.addEventListener('load',function(){refreshThumb();fit()});
 (function(){
  var L=$('nt-list');
  S.notice.forEach(function(n,i){
-  var d=document.createElement('div');d.className='cup';d.style.cssText='margin-top:10px;padding-top:8px;border-top:1px dashed #d8d4cc';
-  d.innerHTML='<label class="ck"><input type="checkbox" data-k="on"> '+n.lab+' 넣기</label>'+
+  var d=document.createElement('details');d.className='sub';d.setAttribute('data-k','n'+i);
+  d.innerHTML='<summary><span>'+n.lab+'</span> <span class="bdg" id="nb'+i+'"></span></summary><div class="sbi">'+
+   '<label class="ck"><input type="checkbox" data-k="on"> '+n.lab+' 넣기</label>'+
    '<input type="text" data-k="t" placeholder="제목 (비워도 됩니다)" aria-label="'+n.lab+' 제목" style="margin-top:4px">'+
-   '<textarea data-k="d" rows="4" placeholder="내용 (줄바꿈 그대로 나옵니다)" aria-label="'+n.lab+' 내용" style="margin-top:4px"></textarea>';
+   '<textarea data-k="d" rows="4" placeholder="내용 (줄바꿈 그대로 나옵니다)" aria-label="'+n.lab+' 내용" style="margin-top:4px"></textarea></div>';
   L.appendChild(d);
   Array.prototype.forEach.call(d.querySelectorAll('[data-k]'),function(el){
    var k=el.getAttribute('data-k');
+   if(el===d)return;
    if(k==='on'){el.checked=!!n.on;el.addEventListener('change',function(){n.on=el.checked;render()})}
    else{el.value=n[k]||'';el.addEventListener('input',function(){n[k]=el.value;render()})}
   });
  });
+  updateBadges();
+})();
+
+/* ---------- 화면 배치: 접기/펴기 기억, 탭, 메뉴 닫기 ---------- */
+(function(){
+ var KEY='fika-open',st={};
+ try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+ var ds=document.querySelectorAll('details.sec[data-k],details.sub[data-k]');
+ Array.prototype.forEach.call(ds,function(d){
+  var k=d.getAttribute('data-k');
+  if(k in st)d.open=!!st[k];
+  d.addEventListener('toggle',function(){st[k]=d.open;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}});
+ });
+ function all(v){Array.prototype.forEach.call(document.querySelectorAll('details.sec[data-k]'),function(d){d.open=v})}
+ $('open-all').addEventListener('click',function(){all(true)});
+ $('close-all').addEventListener('click',function(){all(false)});
+ var vw=$('view');
+ function tab(th){vw.classList.toggle('tab-th',th);$('tab-th').classList.toggle('on',th);$('tab-pg').classList.toggle('on',!th);fit();vw.scrollTop=0}
+ $('tab-pg').addEventListener('click',function(){tab(false)});
+ $('tab-th').addEventListener('click',function(){tab(true);refreshThumb()});
+ document.addEventListener('click',function(e){
+  Array.prototype.forEach.call(document.querySelectorAll('details.dd[open]'),function(d){if(!d.contains(e.target))d.open=false});
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')Array.prototype.forEach.call(document.querySelectorAll('details.dd[open]'),function(d){d.open=false})});
+ /* 내보내기 버튼을 누르면 메뉴를 닫아 줍니다 */
+ ['save-all','save-split','save-thumb'].forEach(function(id){$(id).addEventListener('click',function(){var d=$(id).closest('details.dd');if(d)d.open=false})});
+ window.addEventListener('load',fit);
+ fit();
 })();
 
 $('proj-save').addEventListener('click',function(){
