@@ -367,7 +367,7 @@ body.sk-smart #stage{background-color:#e8f1fa;background-image:linear-gradient(1
 <div class="box menubox" id="o-menubox"><div class="lab">MORE FIKA</div><div id="o-menu"></div></div>
 
 <div id="o-ntl"></div>
-<img class="ft" src="assets/footer-w.png" alt="">
+<img class="ft" src="assets/footer-w.png" alt="" onerror="this.onerror=null;this.src='assets/footer.png'">
 <div class="ftx"><b>FIKA</b><span>ROASTERY</span></div>
 </div></div></main>
 </div>
@@ -683,7 +683,7 @@ function capture(id,w,h,bg){
  id=id||'stage';
  if(typeof htmlToImage==='undefined'){status('저장 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');return Promise.reject()}
  var node=$(id);
- var opt={pixelRatio:1,width:w||850,height:h||node.offsetHeight,backgroundColor:bg||getComputedStyle(node).backgroundColor,style:{transform:'none',transformOrigin:'top left'}};
+ var opt={pixelRatio:1,imagePlaceholder:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',width:w||850,height:h||node.offsetHeight,backgroundColor:bg||getComputedStyle(node).backgroundColor,style:{transform:'none',transformOrigin:'top left'}};
  var fp=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
  /* 첫 번째는 이미지·폰트를 불러오게 하는 준비용, 두 번째가 실제 결과입니다. */
  return fp.then(function(){return htmlToImage.toCanvas(node,opt)}).then(function(){return htmlToImage.toCanvas(node,opt)});
